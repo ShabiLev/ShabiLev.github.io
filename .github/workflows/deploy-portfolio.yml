@@ -18,7 +18,7 @@ concurrency:
 
 env:
   PORTFOLIO_REPOSITORY: ShabiLev/Shabi.Levanda
-  PORTFOLIO_SHA: 7bfa6402c8268bd8ebb296584bd5675de7545b95
+  PORTFOLIO_SHA: 1a239b1cae7a4b7ba8df1d441224e34b878074ba
 
 jobs:
   validate:
@@ -72,6 +72,8 @@ jobs:
           test -s _site/he/index.html
           test -s _site/projects/cwl-office/index.html
           test -s _site/he/projects/cwl-office/index.html
+          test -s _site/projects/links/index.html
+          test -s _site/he/projects/links/index.html
           test -s _site/assets/cv/Shabi-Levanda-CV-EN.pdf
           test -s _site/assets/shabi-levanda-portrait.jpg
           test -s _site/assets/og-image.png
@@ -82,6 +84,10 @@ jobs:
           grep -q 'lang="he" dir="rtl"' _site/he/index.html
           grep -q 'Prompt Engineering' _site/index.html
           grep -q 'CWL Office' _site/projects/cwl-office/index.html
+          grep -q 'lang="en" dir="ltr"' _site/projects/links/index.html
+          grep -q 'lang="he" dir="rtl"' _site/he/projects/links/index.html
+          grep -q 'Shabi Agent Platform' _site/projects/links/index.html
+          grep -q 'Shabi Agent Platform' _site/he/projects/links/index.html
 
           if grep -R -I -E 'mongodb\+srv|ShabiLevanda-Cello|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]+' _site; then
             echo 'Public-safety scan found a blocked pattern.' >&2
