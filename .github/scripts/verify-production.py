@@ -17,6 +17,8 @@ PAGES = {
     urljoin(BASE_URL, "he/"): ("he", "rtl", "שבי לבנדה"),
     urljoin(BASE_URL, "projects/cwl-office/"): ("en", "ltr", "Confidentiality boundary"),
     urljoin(BASE_URL, "he/projects/cwl-office/"): ("he", "rtl", "CWL Office"),
+    urljoin(BASE_URL, "projects/links/"): ("en", "ltr", "Links, posts & demos"),
+    urljoin(BASE_URL, "he/projects/links/"): ("he", "rtl", "קישורים, פרסומים וסרטונים"),
 }
 
 BLOCKED_TEXT = (
@@ -127,6 +129,19 @@ def main() -> int:
     for page_url, (lang, direction, marker) in PAGES.items():
         parser = wait_for_html_contract(page_url, lang, direction, marker)
         print(f"PASS page: {page_url} lang={lang} dir={direction}")
+
+        if page_url in (BASE_URL, urljoin(BASE_URL, "he/")):
+            expected_hub = urljoin(page_url, "projects/links/")
+            assert expected_hub in {urljoin(page_url, href) for href in parser.hrefs}, "Missing homepage links hub entry"
+        if page_url.endswith("/projects/links/"):
+            expected_publications = {
+                "https://www.youtube.com/watch?v=zka149qXBEA",
+                "https://www.youtube.com/watch?v=rf7qpKNVTPQ",
+                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534548562391756800",
+                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536314572907888640",
+                "https://github.com/ShabiLev/shabi-agent-platform",
+            }
+            assert expected_publications.issubset(set(parser.hrefs)), "Missing verified public resources in hub"
 
         for raw in set(parser.hrefs + parser.resources):
             if raw.startswith("mailto:"):
