@@ -18,7 +18,7 @@ concurrency:
 
 env:
   PORTFOLIO_REPOSITORY: ShabiLev/Shabi.Levanda
-  PORTFOLIO_SHA: 1a239b1cae7a4b7ba8df1d441224e34b878074ba
+  PORTFOLIO_SHA: 2e6ce338cc85d3b02a8491b5cd8ff3657a476518
 
 jobs:
   validate:
