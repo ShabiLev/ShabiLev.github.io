@@ -78,6 +78,14 @@ def assert_html_contract(url: str, html: str, lang: str, direction: str, marker:
     assert re.search(rf'\bdir=["\']{re.escape(direction)}["\']', tag, flags=re.IGNORECASE), f"Wrong dir in {url}"
     rendered_source = unescape(html)
     assert marker in rendered_source, f"Missing expected marker in {url}: {marker}"
+    new_release_markers = {
+        BASE_URL: "Try Preview",
+        urljoin(BASE_URL, "he/"): "להתנסות ב־Preview",
+        urljoin(BASE_URL, "projects/links/"): "Open-source contribution",
+        urljoin(BASE_URL, "he/projects/links/"): "תרומה למחקר פתוח",
+    }
+    if url in new_release_markers:
+        assert new_release_markers[url] in rendered_source, f"New release marker not yet live: {url}"
     for blocked in BLOCKED_TEXT:
         assert blocked not in rendered_source, f"Blocked public text found in {url}: {blocked}"
 
@@ -133,6 +141,7 @@ def main() -> int:
         if page_url in (BASE_URL, urljoin(BASE_URL, "he/")):
             expected_hub = urljoin(page_url, "projects/links/")
             assert expected_hub in {urljoin(page_url, href) for href in parser.hrefs}, "Missing homepage links hub entry"
+            assert "https://shabilev.github.io/shabi-agent-platform/" in parser.hrefs, "Missing direct preview CTA"
         if page_url.endswith("/projects/links/"):
             expected_publications = {
                 "https://www.youtube.com/watch?v=zka149qXBEA",
@@ -140,6 +149,8 @@ def main() -> int:
                 "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534548562391756800",
                 "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536314572907888640",
                 "https://github.com/ShabiLev/shabi-agent-platform",
+                "https://www.linkedin.com/feed/update/urn:li:share:7543965024634109953/",
+                "https://github.com/DeepNeuron/open-recursion/pull/475",
             }
             assert expected_publications.issubset(set(parser.hrefs)), "Missing verified public resources in hub"
 
